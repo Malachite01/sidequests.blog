@@ -13,11 +13,10 @@ export default {
   // add routes here
   prerender: [
     "/",
-    "/software",
     "/hardware",
+    "/software",
     "/blog",
     "/showcase",
-    "/webRings",
     "/guestbook",
   ],
 } satisfies Config;
