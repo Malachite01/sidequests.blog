@@ -40,8 +40,11 @@ jobs:
 
       - name: Prepare GitHub Pages root
         run: |
-          cp build/client/sidequests.blog/index.html build/client/index.html
-          cp build/client/sidequests.blog/index.html build/client/404.html
+          # fallback SPA d'origine (coquille vide) pour les routes inconnues
+          cp build/client/index.html build/client/404.html
+          # remonter les pages prérendues à la racine du site
+          cp -r build/client/sidequests.blog/. build/client/
+          rm -rf build/client/sidequests.blog
 
       - name: Setup Pages
         uses: actions/configure-pages@v6
