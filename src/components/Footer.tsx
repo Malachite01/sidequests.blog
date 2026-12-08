@@ -15,7 +15,6 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer-top">
         <div className="footer-column footer-column--left">
-          <p>Placeholder</p>
         </div>
 
         <div className="footer-column footer-column--center">
@@ -23,8 +22,6 @@ export default function Footer() {
         </div>
 
         <div className="footer-column footer-column--right">
-          <a href="#">GitHub</a>
-          <a href="#">LinkedIn</a>
         </div>
       </div>
 

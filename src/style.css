@@ -12,13 +12,14 @@
   --bg: #0d1016;
   --fg: #E0D1B4;
   --accent: #E0D1B4;
+  --input-bg: #fbfaf3;
 
   --nav-bg: rgb(12, 20, 15);
 
   --window-radius: 4px;
   --window-title-bg: rgb(24, 26, 174);
   --window-title-red-btn: rgb(251, 56, 56);
-  --window-bg-color:#0d1016c4;
+  --window-bg-color: #0d1016c4;
 
   --footer-bg: rgba(15, 19, 17, 0.811);
 }
@@ -41,7 +42,7 @@ body,
   box-sizing: border-box;
 }
 
-#app > main {
+#app>main {
   flex: 1 0 auto;
 }
 
@@ -242,7 +243,7 @@ html.is-loading body {
   font-weight: 700;
 }
 
-.window-bar > div {
+.window-bar>div {
   margin: 10px;
   text-align: left;
 }
@@ -273,31 +274,35 @@ html.is-loading body {
 .window-icons span:nth-child(2) {
   background-color: var(--window-title-bg);
 }
+
 .window-icons span:nth-child(3) {
   background-color: var(--window-title-red-btn);
 }
 
 .window-content {
   box-shadow: rgba(50, 50, 93, 0.25) 0px 30px 60px -12px inset, rgba(0, 0, 0, 0.3) 0px 18px 36px -18px inset;
-  padding: 10px;
   font-size: .85rem;
 }
 
 .window-body {
   display: block;
-  margin-top: 8px;
 }
 
-.window-body > :first-child {
+.window-body> :first-child {
   margin-top: 0;
 }
 
-.window-body > :last-child {
+.window-body> :last-child {
   margin-bottom: 0;
 }
 
-.window-tag span:nth-child(1) {color: magenta;}
-.window-tag span:nth-child(2) {color: yellow;}
+.window-tag span:nth-child(1) {
+  color: magenta;
+}
+
+.window-tag span:nth-child(2) {
+  color: yellow;
+}
 
 .window-body li {
   min-width: 0;
@@ -315,10 +320,12 @@ html.is-loading body {
   text-decoration-style: wavy;
   text-decoration-color: magenta;
 }
+
 .tUnderline:hover {
   color: cyan;
   text-decoration-color: cyan;
 }
+
 .tImportant {
   color: cyan;
 }
@@ -355,12 +362,15 @@ html.is-loading body {
 .status.online {
   color: #43b581;
 }
+
 .status.idle {
   color: #faa61a;
 }
+
 .status.dnd {
   color: #f04747;
 }
+
 .status.offline {
   color: #747f8d;
 }
@@ -400,9 +410,11 @@ html.is-loading body {
   0% {
     scale: 1;
   }
+
   50% {
     scale: 1.1;
   }
+
   100% {
     scale: 1;
   }
@@ -419,6 +431,223 @@ html.is-loading body {
   position: relative;
   margin-left: -3px;
 }
+
+/*!  _____________ */
+/*!  |_Guestbook_|  */
+
+.guestbook-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.guestbook-form-element {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+#guestbook-message-length {
+  display: block;
+  text-align: right;
+}
+
+.guestbook-message-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.guestbook-message-input {
+  flex: 1;
+  min-width: 0;
+}
+
+input {
+  background-color: var(--input-bg);
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  padding: 0.3rem;
+  border-radius: 4px;
+  border: 2px outset grey;
+}
+
+input:focus {
+  outline: none;
+  border: 2px inset grey;
+}
+
+.guestbook-message-input textarea {
+  display: block;
+  width: 100%;
+  background-color: var(--input-bg);
+  box-sizing: border-box;
+  border-radius: 4px;
+  resize: none;
+  padding: 0.3rem;
+  scrollbar-width: thin;
+  border: 2px outset grey;
+}
+
+.guestbook-message-input textarea:focus {
+  outline: none;
+  border: 2px inset grey;
+}
+
+.guestbook-message-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.guestbook-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.guestbook-tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 25px;
+  height: 25px;
+  color: var(--accent);
+  font-size: 1.1rem;
+  text-shadow: 0 0 2px black;
+  cursor: pointer;
+  border: 1px outset grey;
+  border-radius: 4px;
+  line-height: 1;
+}
+
+.guestbook-tool:hover {
+  border: 1px inset grey;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.guestbook-tool:nth-child(2) {
+  background-color: var(--window-title-red-btn);
+}
+
+#guestbook-submit {
+  padding: 0.5rem 1rem;
+  background-color: var(--window-title-bg);
+  color: var(--fg);
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-weight: 700;
+  border-radius: 4px;
+  border: 1px outset grey;
+  cursor: pointer;
+}
+
+#guestbook-submit img {
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+#guestbook-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#guestbook-submit:hover:not(:disabled) {
+  border: 1px inset grey;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.guestbook-message-layout {
+  position: relative;
+}
+
+.guestbook-emoji-picker {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 10;
+}
+
+/*!  ____________ */
+/*!  |_Messages_|  */
+
+.guestbook-entries {
+  background-color: var(--input-bg);
+  color: var(--bg);
+  padding: 1rem;
+  border: 3px inset grey;
+}
+
+.guestbook-entry:first-child {
+    margin-top: 20px;
+}
+
+.guestbook-entry {
+  position: relative;
+  margin-bottom: 2rem;
+  padding: 15px;
+  border: 1px solid #7fc48a;
+  border-radius: 8px 8px 8px 0;
+  background: linear-gradient(to bottom, #ffffff 0%, #e9f9ec 45%, #d2f0d8 100%);
+  box-shadow:
+    inset 0 0 12px rgba(255, 255, 255, 0.9),
+    inset 0 -6px 14px rgba(110, 200, 130, 0.35),
+    0 2px 6px rgba(60, 140, 80, 0.35);
+  overflow: hidden;
+}
+
+.guestbook-entry::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(to bottom,
+      rgba(255, 255, 255, 0.75),
+      rgba(255, 255, 255, 0.15));
+  border-radius: 8px 8px 0 0;
+  pointer-events: none;
+}
+
+.guestbook-entry>* {
+  position: relative;
+  z-index: 1;
+}
+
+.guestbook-entry::after {
+  position: absolute;
+  bottom: -10px;
+  left: -1px;
+  content: "";
+  width: 10px;
+  height: 10px;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  background-color: grey;
+}
+
+.guestbook-entry-header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.guestbook-entry-header strong {
+  color: var(--window-title-red-btn);
+  text-decoration: underline;
+}
+
+.guestbook-entry-header time {
+  color: rgb(142, 142, 142);
+  font-size: .75rem;
+  font-style: italic;
+}
+
+.guestbook-entry p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 
 /*!  __________ */
 /*!  |_Footer_|  */
@@ -482,7 +711,7 @@ html.is-loading body {
 .footer-logo {
   position: relative;
   width: 100%;
-  height: 86px;
+  height: 83px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -495,7 +724,10 @@ html.is-loading body {
   text-align: center;
 }
 
-.footer-disclaimer { min-height: 24px; }
+.footer-disclaimer {
+  min-height: 24px;
+}
+
 .footer-visits {
   display: flex;
   align-items: center;

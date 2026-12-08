@@ -1,0 +1,128 @@
+import type { ComponentType } from 'react'
+import * as Picker from 'emoji-picker-react/primitives'
+
+const css = `
+.w95-picker {
+  --w95-face: #c0c0c0;
+  --w95-light: #ffffff;
+  --w95-dark: #808080;
+  --w95-darker: #000000;
+
+  --epr-bg-color: #ffffff;
+  --epr-text-color: #000000;
+  --epr-category-label-height: 22px;
+  --epr-category-icon-active-color: #000000;
+  --epr-category-icon-inactive-color: #404040;
+  --epr-category-navigation-button-size: 22px;
+  --epr-emoji-variation-picker-bg-color: var(--w95-face);
+  --epr-emoji-size: 24px;
+  --epr-emoji-padding: 5px;
+  --epr-horizontal-padding: 6px;
+  width: 300px;
+  height: 360px;
+  margin-top: 3px;
+  background: var(--w95-face);
+}
+.w95-picker [data-epr-part='category-nav'] > * {
+  justify-content: flex-start;
+  gap: 2px;
+  padding: 4px 2px;
+}
+.w95-picker [data-epr-part='category-tab'] {
+  width: 30px;
+  height: 26px;
+  padding: 2px 4px;
+  border-radius: 0;
+  background: var(--w95-face);
+  box-shadow:
+    inset -1px -1px var(--w95-darker),
+    inset 1px 1px var(--w95-light),
+    inset -2px -2px var(--w95-dark);
+}
+.w95-picker [data-epr-part='category-tab'][aria-selected='true'] {
+  box-shadow:
+    inset -1px -1px var(--w95-light),
+    inset 1px 1px var(--w95-darker),
+    inset 2px 2px var(--w95-dark);
+}
+.w95-picker [data-epr-part='viewport'] {
+  margin: 0 2px;
+  background: #fff;
+  box-shadow:
+    inset -1px -1px var(--w95-light),
+    inset 1px 1px var(--w95-dark),
+    inset 2px 2px var(--w95-darker);
+}
+.w95-picker .w95-header {
+  margin: 0;
+  padding: 0 6px;
+  background: #000080;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.w95-picker .w95-cell {
+  cursor: pointer;
+  border: 0;
+  background-color: transparent;
+  outline: none;
+  border-radius: 0;
+}
+.w95-picker .w95-cell:hover,
+.w95-picker .w95-cell:focus {
+  background: #000080;
+}
+.w95-picker .w95-status {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 22px;
+  margin-top: 3px;
+  padding: 0 6px;
+  box-shadow:
+    inset -1px -1px var(--w95-light),
+    inset 1px 1px var(--w95-dark);
+}
+`
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+function Cell({ emoji: _emoji, className, ...props }: Picker.EmojiRenderProps) {
+  return <button {...props} className={`${className} w95-cell`} />
+}
+
+function Header({ category, className, ...props }: Picker.CategoryHeaderRenderProps) {
+  return (
+    <h3 {...props} className={`${className} w95-header`}>
+      {category.name.toUpperCase()}
+    </h3>
+  )
+}
+
+const components = { Emoji: Cell, CategoryHeader: Header }
+
+export type PickerExampleProps = {
+  Root?: ComponentType<Picker.RootProps>
+  className?: string
+  onEmojiClick?: Picker.RootProps['onEmojiClick']
+  emojiStyle?: Picker.RootProps['emojiStyle']
+}
+
+export function PickerExample({
+  Root: RootComponent = Picker.Root,
+  className = 'w95-picker',
+  onEmojiClick,
+  emojiStyle,
+}: PickerExampleProps) {
+  return (
+    <>
+      <style>{css}</style>
+      <RootComponent appearance="default" className={className} onEmojiClick={onEmojiClick} emojiStyle={emojiStyle}>
+        <Picker.CategoryNav />
+        <Picker.Viewport>
+          <Picker.List components={components} />
+        </Picker.Viewport>
+      </RootComponent>
+    </>
+  )
+}

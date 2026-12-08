@@ -2,11 +2,12 @@ export type WindowProps = {
   icon: string
   title: string
   content?: React.ReactNode
+  command?: boolean
 }
 
 
 
-function Window({icon, title, content}: WindowProps) {
+function Window({icon, title, content, command = true}: WindowProps) {
 
   return (
     <div className="window">
@@ -19,11 +20,13 @@ function Window({icon, title, content}: WindowProps) {
         </div>
       </div>
 
-      <div className="window-content">
-        <span className="window-tag">
-          <span>Malachite01</span>@<span>BlooSky:~$ </span>
-        </span>
-        <div className="window-body">{content}</div>
+      <div className="window-content" style={{padding: command ? '10px' : '0'}}>
+        {command && (
+          <span className="window-tag">
+            <span>Malachite01</span>@<span>BlooSky:~$ </span>
+          </span>
+        )}
+        <div className="window-body" style={{marginTop: command ? '8px' : '0'}}>{content}</div>
       </div>
     </div>
   );
