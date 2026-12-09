@@ -1,9 +1,15 @@
 import wip from '../assets/workinprogress.png'
+import Window from './Window'
 
-function WIP() {
+export default function WIP() {
   return (
-    <img src={wip} alt="Work in progress" width="250px" />
+    <Window
+      icon='󰷳 '
+      title='WIP.png' 
+      content={
+        <img src={wip} alt="Work in progress" width="250px" />
+      }
+    >
+    </Window>
   );
 }
-
-export default WIP;

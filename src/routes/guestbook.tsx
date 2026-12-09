@@ -6,12 +6,6 @@ export function meta() {
   return [{ title: "Guestbook - Sidequests" }];
 }
 
-const GUEST_ASCII = [
-    '░█▀▀░█░█░█▀▀░█▀▀░▀█▀░█▀▄░█▀█░█▀█░█░█',
-    '░█░█░█░█░█▀▀░▀▀█░░█░░█▀▄░█░█░█░█░█▀▄',
-    '░▀▀▀░▀▀▀░▀▀▀░▀▀▀░░▀░░▀▀░░▀▀▀░▀▀▀░▀░▀'
-].join('\n');
-
 function GuestbookPage() {
   return (
     <>
@@ -20,7 +14,6 @@ function GuestbookPage() {
       title='Guestbook.html' 
       content={
           <div>
-            <pre>{GUEST_ASCII}</pre>
             <Guestbook />
           </div>
         }
