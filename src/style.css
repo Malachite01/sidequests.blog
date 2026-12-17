@@ -890,6 +890,17 @@ input:focus {
   padding: 2px;
 }
 
+.article-list-item-link .tag {
+  padding: 0 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-style: normal;
+  color: cyan;
+  background: #000;
+  border: 1px solid;
+  border-color: #404040 #dfdfdf #dfdfdf #404040;
+}
+
 .article-list-item-thumb img {
   display: block;
   width: 100%;
