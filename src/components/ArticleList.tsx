@@ -21,26 +21,20 @@ export function ArticleList({ posts, pageIcon, pageTitle }: ArticleListProps) {
             <li key={`${p.section}/${p.slug}`} className="article-list-item">
               <Link to={`/${p.section}/${p.slug}`} className="article-list-item-link">
                 {p.thumbnail && (
-                  <img
-                    src={asset(p.thumbnail)}
-                    alt="thumbnail"
-                    loading="lazy"
-                  />
+                  <div className="article-list-item-thumb">
+                    <img src={asset(p.thumbnail)} alt="" loading="lazy" />
+                  </div>
                 )}
-                <div>
-                  <h2 className="tUnderline">{p.title}<time dateTime={p.date}> - {new Date(p.date).toLocaleDateString("fr-FR")}</time></h2>
-                  {p.description && <p>{p.description}</p>}
+                <div className="article-list-item-body">
+                  <h2 className="article-list-item-title">{p.title}</h2>
+                  <time dateTime={p.date}>{new Date(p.date).toLocaleDateString("fr-FR")}</time>
+                  {p.description && <p className="article-list-item-desc">{p.description}</p>}
                   {p.tags && (
-                    <p>{p.tags.map((t) => <span key={t} className="tag">#{t} </span>)}</p>
+                    <p className="article-list-item-tags">
+                      {p.tags.map((t) => <span key={t} className="tag">#{t}</span>)}
+                    </p>
                   )}
-                  {p.button && (
-                    <img
-                      className="article-list-item-button"
-                      src={asset(p.button)}
-                      alt="Button"
-                      loading="lazy"
-                    />
-                  )}
+                  {p.button && <img src={asset(p.button)} alt="button" loading="lazy" />}
                 </div>
               </Link>
             </li>
