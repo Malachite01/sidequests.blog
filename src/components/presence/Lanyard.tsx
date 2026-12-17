@@ -1,4 +1,4 @@
-import { useLanyard } from 'use-lanyard';
+import { useLanyard, getLanyardClient } from 'use-lanyard';
 
 const DISCORD_ID = '292341035907153921';
 const DISCORD_ASCII = [
@@ -6,6 +6,10 @@ const DISCORD_ASCII = [
     '░█░█░░█░░▀▀█░█░░░█░█░█▀▄░█░█',
     '░▀▀░░▀▀▀░▀▀▀░▀▀▀░▀▀▀░▀░▀░▀▀░',
 ].join('\n');
+
+if (typeof window !== 'undefined') {
+  getLanyardClient().subscribe([DISCORD_ID]);
+}
 
 function Lanyard() {
     const presence = useLanyard(DISCORD_ID);

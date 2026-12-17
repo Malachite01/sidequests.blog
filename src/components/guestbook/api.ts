@@ -5,6 +5,7 @@ export interface GuestbookEntry {
   message: string
   created_at: string
   url?: string
+  answer?: string
 }
 
 interface ApiResponse<T> {

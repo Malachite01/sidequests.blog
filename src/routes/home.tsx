@@ -2,6 +2,7 @@ import Window from '../components/Window';
 import Hi from '../assets/hi.gif';
 import Emoji from '../components/Emoji';
 import Lanyard from '../components/presence/Lanyard';
+import LatestUpdate from '../components/LatestUpdate';
 
 export function meta() {
   return [{ title: "Home - Sidequests" }];
@@ -18,7 +19,9 @@ const socials = [
 
 const peopleBtns = [
   { name: "ptr.pet", url: "https://ptr.pet/", img: "https://ptr.pet/88x31.gif" },
-  { name:"caesthoffe", url: "https://caesthoffe.neocities.org/home", img: "https://caesthoffe.neocities.org/caesthoffe2.gif"}
+  { name: "sticky", url: "https://meyyebs.neocities.org/", img: "https://caesthoffe.neocities.org/assets/neighbors/meyyebs.gif" },
+  { name: "404city", url: "https://404city.neocities.org/home", img: "https://404city.neocities.org/btn.gif" },
+  { name: "oyaswmi", url: "https://oyaswmi.net/", img: "https://decayedg1rl.neocities.org/images/OyaButton.gif" },
 ];
 
 const stuffBtns = [
@@ -39,12 +42,15 @@ function Home() {
         title='Hello_World.txt' 
         content={
           <>
-          <img src={Hi} alt="Hello World" width={100} />
+          <div id="home-header">
+            <img src={Hi} alt="Hello World" width={100} />
+            <LatestUpdate />
+          </div>
           <div>
             <p>Hi! Welcome to my blog! I'm <u className='tUnderline'>Malachite01</u>, a {new Date().getFullYear() - 2003} year old person from France 🇫🇷.</p>
             <p>I love learning new subjects and doing cool stuffs like programming (soft dev, web dev, game dev), tinkering with electronics, cyber security stuff, and creating cool projects with my own hands (explore the blog to see !).</p>
           </div>
-          <h4>## About Me</h4>
+          <h4># About Me</h4>
           <ul>
             <li><b className='tImportant'>Languages: </b>French, English, Spanish, Portuguese</li>
             <li><b className='tImportant'>Pro experiences: </b>Internship Security & Technology Expert, Apprenticeship TechLead DevSecOps, Internship Full Stack Developer</li>
@@ -68,6 +74,7 @@ function Home() {
                 </li>
               ))}
             </ul>
+            <br/><Lanyard />
           </>
         }
       />
@@ -87,12 +94,12 @@ function Home() {
             </code>
 
             <br />
-            <h4>## Cool buttons</h4>
+            <h4># Cool buttons</h4>
             <p>Here are some buttons from cool people on the internet, check them out! <Emoji name="sideeye"/> </p>
             <p className="tImportant">People</p>
             <div className="button-grid">
               {peopleBtns.map((btn, index) => (
-                <a key={index} className="coolbutton" href={btn.url} target="_blank" rel="noopener noreferrer">
+                <a key={index} title={btn.name} className="coolbutton" href={btn.url} target="_blank" rel="noopener noreferrer">
                   <img src={btn.img} alt={btn.name} width="88" height="31" />
                 </a>
               ))}
@@ -125,16 +132,6 @@ function Home() {
               ))}
             </div>
           </>
-        }
-      />
-
-      <Window
-      icon=' '
-      title='Presence.sh' 
-      content={
-          <div>
-            <Lanyard />
-          </div>
         }
       />
     </>
