@@ -16,11 +16,14 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
+    /* React Router : types générés (+types/*) */
+    "rootDirs": [".", "./.react-router/types"],
+
     /* Linting */
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": ["src", ".react-router/types/**/*"]
 }

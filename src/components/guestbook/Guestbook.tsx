@@ -149,7 +149,7 @@ export default function Guestbook() {
           />
         </div>
 
-        <button type="submit" disabled={sending} id="guestbook-submit">{sending && <img src={load} alt="Loading" width="20"/>}{sending ? 'Sending…' : ' Send'}</button>
+        <button type="submit" disabled={sending} id="guestbook-submit" className="tUnderline">{sending && <img src={load} alt="Loading" width="20"/>}{sending ? 'Sending…' : ' Send'}</button>
 
         {formError && <p>{formError}</p>}
         {success && <p>{success}</p>}

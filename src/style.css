@@ -8,6 +8,7 @@
 :root {
   --font-heading: "Unbounded Variable", sans-serif;
   --font-body: "DM Sans Variable", sans-serif;
+  --font-mono: "JetBrainsMono Nerd Font", monospace;
 
   --bg: #0d1016;
   --fg: #E0D1B4;
@@ -221,7 +222,7 @@ html.is-loading body {
   border: 1px solid var(--accent);
   border: 2px solid var(--window-title-bg);
   box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
-  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-family: var(--font-mono);
 }
 
 .window:nth-child(1) {
@@ -239,7 +240,7 @@ html.is-loading body {
 }
 
 .window-bar-title {
-  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-family: var(--font-mono);
   font-weight: 700;
 }
 
@@ -425,7 +426,7 @@ html.is-loading body {
   color: var(--fg);
   text-decoration: none;
   text-align: center;
-  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-family: var(--font-mono);
   font-size: 1.3rem;
   font-weight: 700;
   position: relative;
@@ -519,7 +520,6 @@ input:focus {
   text-shadow: 0 0 2px black;
   cursor: pointer;
   border: 1px outset grey;
-  border-radius: 4px;
   line-height: 1;
 }
 
@@ -535,12 +535,13 @@ input:focus {
 #guestbook-submit {
   padding: 0.5rem 1rem;
   background-color: var(--window-title-bg);
-  color: var(--fg);
-  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-family: var(--font-mono);
   font-weight: 700;
-  border-radius: 4px;
+  text-decoration: none;
   border: 1px outset grey;
   cursor: pointer;
+  width: 120px;
+  margin: 0 auto;
 }
 
 #guestbook-submit img {
@@ -679,6 +680,144 @@ input:focus {
   margin-top: -.2rem;
   margin-bottom: 2rem;
   font-size: .6rem;
+}
+
+/*!  ____________ */
+/*!  |_Articles_|  */
+.goBack {
+  display: inline-block;
+  background-color: var(--window-title-bg);
+  font-family: var(--font-mono);
+  border: 1px outset grey;
+  text-decoration: none;
+  padding: 0.2rem;
+  margin: 7px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.goBack:hover {
+  border: 1px inset grey;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.article-list {
+  position: relative;
+  padding: 0;
+}
+
+.article-list-item {
+  list-style: none;
+  margin-bottom: 1rem;
+  padding: 0;
+}
+
+.article-list-item-link {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  text-decoration: none;
+  color: var(--accent)
+}
+
+.article-list-item-link img:nth-child(1) {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+}
+
+@media (max-width: 480px) {
+  .article-list-item-link {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .article-list-item-link img:nth-child(1) {
+    width: 60%;
+    margin: 0 auto;
+    height: auto;
+  }
+}
+
+.article-list-item-link time {
+  color: var(--accent);
+  font-size: .8rem;
+  font-style: italic;
+}
+
+.article-list-item-link .tag {
+  color: cyan;
+  font-size: .8rem;
+  font-style: italic;
+}
+
+.prose h2 {
+  margin: 1.5em 0 0.5em;
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0.8em 0;
+  line-height: 1.6;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.5em;
+}
+
+.prose a {
+  text-decoration: underline;
+}
+
+.prose code {
+  padding: 0 0.3em;
+  background: rgba(128, 128, 128, 0.2);
+}
+
+.prose pre {
+  overflow-x: auto;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+.prose blockquote {
+  margin: 1em 0;
+  padding-left: 1em;
+  border-left: 3px solid currentColor;
+  opacity: 0.8;
+}
+.figure {
+  display: block;
+  margin: 1.5em 0;
+  text-align: center;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+}
+
+.figcaption {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.9em;
+  opacity: 0.7;
 }
 
 /*!  __________ */

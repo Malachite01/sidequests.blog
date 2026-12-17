@@ -17,9 +17,8 @@ const socials = [
 ];
 
 const peopleBtns = [
-  { name: "pucas01.com", url: "https://pucas01.com", img: "https://pucas01.com/button/button.png" },
   { name: "ptr.pet", url: "https://ptr.pet/", img: "https://ptr.pet/88x31.gif" },
-  { name: "vmfunc.re", url: "https://vmfunc.re/", img: "https://vmfunc.re/button.png" }
+  { name:"caesthoffe", url: "https://caesthoffe.neocities.org/home", img: "https://caesthoffe.neocities.org/caesthoffe2.gif"}
 ];
 
 const stuffBtns = [

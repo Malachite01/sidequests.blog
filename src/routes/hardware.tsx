@@ -1,16 +1,9 @@
-import WIP from "../components/WIP";
+import SectionPage from "../components/SectionPage";
 
 export function meta() {
   return [{ title: "Hardware - Sidequests" }];
 }
 
-function hardware() {
-  return (
-    <>
-      <h1>Hardware</h1>
-      <WIP/>
-    </>
-  );
+export default function Hardware() {
+  return <SectionPage section="hardware" />;
 }
-
-export default hardware;
