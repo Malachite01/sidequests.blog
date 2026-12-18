@@ -378,6 +378,10 @@ html.is-loading body {
 .coolbutton {
   border: 1px solid transparent;
   padding: 0;
+  image-rendering: auto;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: -webkit-optimize-contrast;
 }
 
 .coolbutton:hover {
@@ -904,7 +908,7 @@ input:focus {
 .article-list-item-thumb img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 4;
   object-fit: cover;
 }
 

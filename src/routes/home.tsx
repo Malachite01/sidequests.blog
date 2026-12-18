@@ -27,7 +27,8 @@ const peopleBtns = [
 const stuffBtns = [
   { name: "Humans.com", url: "https://en.wikipedia.org/wiki/Human", img: "https://luuumine.com/badges/human.gif" },
   { name: "Linux", url: "https://www.kernel.org/", img: "https://luuumine.com/badges/linux.gif" },
-  { name: "decomp-academy.dev", url: "https://decomp-academy.dev/", img: "https://malachite01.github.io/sidequests.blog/buttons/decomp.gif" }
+  { name: "decomp-academy.dev", url: "https://decomp-academy.dev/", img: "https://malachite01.github.io/sidequests.blog/buttons/decomp.gif" },
+  { name: "Repair", url: "https://www.ifixit.com/", img: "https://malachite01.github.io/sidequests.blog/buttons/right_to_repair.webp" },
 ];
 
 const webrings = [
@@ -86,8 +87,8 @@ function Home() {
           <>
             <p>Here is my <a className="tUnderline" href="https://en.wikipedia.org/wiki/Web_badge" target="_blank" rel="noopener noreferrer">88x31-button</a>, if you like my blog, you can paste it on yours! <Emoji name="proud" /> </p>
             <div>
+              <p>Click it to copy the HTML code to your clipboard!</p>
               <img className="coolbutton" onClick={() => navigator.clipboard.writeText('<a href="https://malachite01.github.io/sidequests.blog/" target="_blank" rel="noopener noreferrer"><img src="https://malachite01.github.io/sidequests.blog/buttons/button-88x31.gif" alt="Malachite01, come see my stuff!"/></a>')} src="https://malachite01.github.io/sidequests.blog/buttons/button-88x31.gif" alt="My button" title="Click to copy my silly button :)" style={{ cursor: 'pointer',   }} /> 
-              <p>Click the button to copy the HTML code to your clipboard! Or just copy below :</p>
             </div>
             <code style={{ display: "block", backgroundColor: "#1e1e1e", color: "#d4d4d4", padding: "10px", borderRadius: "5px", overflowX: "auto" }}>
               &lt;a href=&quot;https://malachite01.github.io/sidequests.blog/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;&lt;img src=&quot;https://malachite01.github.io/sidequests.blog/buttons/button-88x31.gif&quot; alt=&quot;Malachite01, come see my stuff!&quot;/&gt;&lt;/a&gt;

@@ -34,7 +34,7 @@ export function ArticleList({ posts, pageIcon, pageTitle }: ArticleListProps) {
                       {p.tags.map((t) => <span key={t} className="tag">#{t}</span>)}
                     </p>
                   )}
-                  {p.button && <img src={asset(p.button)} alt="button" loading="lazy" />}
+                  {p.button && <img src={asset(p.button)} alt="button" loading="lazy" className="coolbutton" />}
                 </div>
               </Link>
             </li>
